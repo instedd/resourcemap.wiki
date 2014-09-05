@@ -67,8 +67,8 @@ Getting one site
 
 You can retrieve only one item by ID the following way:
 
-- /api/sites/<id>.json
-- /api/sites/<id>.rss
+- /api/sites/:id.json
+- /api/sites/:id.rss
 
 *Note: The ID field is the internal system ID of the item, not some field you created and treat as an ID field.*
 
@@ -83,7 +83,7 @@ To get all histories of a site:
 
 To get a particular site's version:
 
-- GET <http://servername/api/collections/:collection_id/sites/:id/histories.json?version>=:version\_number
+- GET <http://servername/api/collections/:collection_id/sites/:id/histories.json?version=:version\_number
 
 *Note: You need to be the admin of the collection to be allowed to query site histories*
 
@@ -102,7 +102,7 @@ You can get a definition of your layer metadata here:
 
 This will return all metadata about fields (codes, lookup values and codes, etc) in the collection with ID = 350, grouped in layers.
 
-For more specific actions follow [this link](https://bitbucket.org/instedd/resource_map/wiki/API%20for%20Metadata%20queries "wikilink")
+For more specific actions follow [this link](https://github.com/instedd/resourcemap/wiki/API-for-Metadata-queries "wikilink")
 
 Security Info
 -------------
@@ -180,15 +180,15 @@ Single property update in Site
 
 You can update a single property in a Site you should do a POST to:
 
-- http://servername/sites/:site\_id/update\_property.json
+- http://servername/api/sites/:site\_id/update\_property.json
 
-//Note: site_id is the internal system ID of the site
+*Note: site_id is the internal system ID of the site*
 
 And you should pass the parameters you want to update:
 
 - ?es\_code=350&value=Mr. Richard
 
-// 350 is the property internal ID and Mr. Richard is the new value for the property
+350 is the property internal ID and Mr. Richard is the new value for the property
 
 ### Param format
 
@@ -220,7 +220,7 @@ For deleting the field's value, simply do not pass the parameter "value".
 
 This works for all field's types.
 
-Changing Site's name or location
+Changing Site's name or location - OBSOLETE
 --------------------------------
 
 For changing name or location, you should do a PUT to:
@@ -229,13 +229,13 @@ For changing name or location, you should do a PUT to:
 
 With parameters:
 
-- "site": {"name": "New Site Name"}
+`"site": {"name": "New Site Name"}`
 
 or:
 
-- "site": {"lat": -12.834253993970767, "lng": 30.15640980316266}
+`"site": {"lat": -12.834253993970767, "lng": 30.15640980316266}`
 
-Full update
+Full update - OBSOLETE
 -----------
 
 For changing more than one property, you should do a PUT to
@@ -244,7 +244,9 @@ For changing more than one property, you should do a PUT to
 
 With parameters:
 
+```
 "site": {"id": :site\_id, "name": "New Site Name", "lat": -12.83425399397077, "lng": 30.15640980316266, "properties": {"206": "new text value", "207": "12345", "208": 2}}
+```
 
 Each property value format depends on the field's type. The format is specified in "Param format" section.
 
@@ -253,27 +255,40 @@ Partial update
 
 The action you need to use is
 
-<http://servername/collections/:collection_id/sites/:site_id/partial_update>
+- <http://servername/api/sites/:site_id/partial_update.json>
 **via POST**
 
-Using this one parameters included in the request are updated and the ones that are not present are not modified.
+Through this action those parameters included in the request are updated, but not the ones that are not present.
 
 The format of the parameters are the same of in "Full Update" section above.
+
+Bulk update
+-----------
+
+All sites matching the search parameters will be updates according to an updates hash.
+
+POST to
+
+- <http://servername/api/collections/:collection\_id/update\_sites>
+
+with the collection's id, those filters you want to select sites to update from and an updates hash for those properties to be changed as parameters.
+
+Example:
+
+`{"id" =\> :collection\_id, "name" =\> 'Regional Hospital', "updates" =\> {"properties" =\> { "active" =\> true }}}`
 
 Create Site
 ===========
 
 You can create a new site by issuing a POST to:
 
-<http://servername/api/collections/:collection\_id/sites.json>
+- <http://servername/api/collections/:collection\_id/sites.json>
 
 Example URL:
 
-<http://resourcemap.instedd.org/api/collections/485/sites.json>
+- <http://resourcemap.instedd.org/api/collections/485/sites.json>
 
 Authentication mechanism: Basic (see [Accessing the API](REST_API#!accessing-the-api "wikilink"))
-
-Content-Type: text/html
 
 Params
 ------
@@ -288,7 +303,7 @@ Built-in fields are:
 
 Collection specific site fields are inside the **properties** property. Since there are different types of fields (text, numeric, date, etc.), the validation criteria for each value provided inside the **properties** field varies.
 
-Collection specific site fields are of the form **"FIELD\_ID":"VALUE"**, where FIELD\_ID is an integer. To retrieve field ids of your collection specific site fields see [API for Metadata queries](API for Metadata queries "wikilink").
+Collection specific site fields are of the form **"FIELD\_ID":"VALUE"**, where FIELD\_ID is an integer. To retrieve field ids of your collection specific site fields see [API for Metadata queries](<https://github.com/instedd/resourcemap/wiki/API-for-Metadata-queries> "wikilink").
 
 Request
 -------
@@ -299,20 +314,20 @@ Remarks:
 
 -   Notice the format of the Authorization header, which is where we state that we're using Basic Auth.
 -   Content-Disposition is where you specify that you're sending a form-data param.
--   The param name is specified as \*\*name="site"\*\*.
+-   The param name is specified as **name="site"**.
 -   The site JSON object is built as discussed above. Pay special attention to the properties field: in this case, the request will only succeed if the target collection has specific fields with ids 2000, 2001 and 2002.
 
 Response
 --------
 
-If the request to create a site succeeds, Resource Map will return a JSON object with the complete representation of the site just created:
+If the request to create a site succeeds, Resource Map will return a JSON object with the complete representation of the site just created.
 
 Delete Site
 ===========
 
 For deleting a site, do a DELETE to:
 
--   -   <http://servername/sites/><SITE-ID>\*\*
+-  <http://servername/sites/:site\_id>
 
 Metadata Update
 ===============
@@ -326,9 +341,11 @@ To create a new layer, do a POST to:
 
 //Note: You need to set the Content-Type Header to "application/json"
 
--   -   <http://servername/collections/:COLLECTION_ID/layers.json>\*\*
+- <http://servername/api/collections/:collection\_id/layers.json>
 
 Parameters:
+
+?
 
 This will create a new field for each type.
 
@@ -337,20 +354,22 @@ Updating existing Layer
 
 To update an existing layer, you should do a PUT to:
 
--   -   <http://servername/collections/:COLLECTION_ID/layers/:LAYER_ID.json>\*\*
+- <http://servername/collections/:collection\_id/layers/:layer\_id.json>
 
-//Note: You need to set the Content-Type Header to "application/json"
+*Note: You need to set the Content-Type Header to "application/json"*
 
-//Note: In this example we are assuming that the layer\_id of the layer you want to update is 59 and the fields' ids are form 241 to 250. All ids should correspond to existing layers and fields.
+*Note: In this example we are assuming that the layer\_id of the layer you want to update is 59 and the field's ids are form 241 to 250. All ids should correspond to existing layers and fields.*
 
 Parameters:
+
+?
 
 Deleting a Layer
 ----------------
 
 To delete an existing layer you should do a DELETE to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/layers/<LAYER-ID>\*\*
+- <http://servername/api/collections/:collection\_id/layers/:layer\_id>
 
 Security Info Update
 ====================
@@ -362,89 +381,89 @@ Creating New Membership
 
 To create a new membership to a collection for a user, do a POST to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/memberships.json\*\*
+- <http://servername/api/collections/:collection\_id/memberships.json>
 
-Parameters: {"email"=\>"user@email.com", "collection\_id"=\>"<COLLECTION-ID>"}
+Parameters: `{"email"=\>"user@email.com", "collection\_id"=\>":collection\_id"}`
 
-This email must be the email of a existing user in the system.
+The email must be that of an existing user in the system.
 
 This will return the operation status and the user\_id:
 
-{"status":"added","user\_id":6,"user\_display\_name":"user@email.com"}
+`{"status":"added","user\_id":6,"user\_display\_name":"user@email.com"}`
 
 Setting admin permission
 ------------------------
 
-After creating the membership for the user, if you want to make him/her collection's admin you should do a POST to:
+After creating the membership for the user, if you want to make them collection admin you should do a POST to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/memberships/<USER-ID>/set\_admin.json
+- <http://servername/api/collections/:collection\_id/memberships/:user\_id/set\_admin.json>
 
 Revoking admin permission
 -------------------------
 
 Revoking admin permission is similar: Do a POST to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/memberships/<USER-ID>/unset\_admin.json
+- <http://servername/api/collections/:collection\_id/memberships/:user_id/unset\_admin.json>
 
 Setting layer access
 --------------------
 
-Users can have \*\*read\*\* and/or \*\*write\*\* permission to a collection's layer.
+Users can have **read** and/or **write** permission to a collection's layer.
 
 A POST to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/memberships/<USER-ID>/set\_layer\_access.json
+- <http://servername/api/collections/:collection\_id/memberships/:user\_id/set\_layer\_access.json>
 
 With parameters:
 
--   -   {"layer\_id"=\>"58", "verb"=\>"read", "access"=\>"true" }
+`{"layer\_id"=\>"58", "verb"=\>"read", "access"=\>"true" }`
 
-Will create a read permission for the user with internal ID = <USER-ID> to the layer with internal ID = 58 of the collection with internal ID = <COLLECTION-ID>. This means that he/she will be able to see all site's properties inside the layer 58, but he/she won't be able to change them.
+Will create a read permission for the user with internal ID = :user\_id to the layer with internal ID = 58 of the collection with internal ID = :collection\_id. This means that they will be able to see all site's properties inside the layer 58, but won't be able to change them.
 
 With parameters:
 
--   -   {"layer\_id"=\>"58", "verb"=\>"write", "access"=\>"true"}
+`{"layer\_id"=\>"58", "verb"=\>"write", "access"=\>"true"}`
 
-Will create a write permission for the user with internal ID = <USER-ID> to the layer with internal ID = 58 of the collection with internal ID = <COLLECTION-ID>. This means that he/she will be able to modify all site's properties inside the layer 58.
+Will create a write permission for the user with internal ID = :user\_id to the layer with internal ID = 58 of the collection with internal ID = :collection\_id. This means that theyable to modify all site's properties inside the layer 58.
 
 Revoking layer access
 ---------------------
 
 You need to do a POST to
 
--   -   <http://servername/collections/><COLLECTION-ID>/memberships/<USER-ID>/set\_layer\_access.json
+-  <http://servername/api/collections/:collection\_id/memberships/:user\_id/set\_layer\_access.json>
 
 With parameters:
 
--   -   {"layer\_id"=\>"58", "verb"=\>"read", "access"=\>"false" }
+`{"layer\_id"=\>"58", "verb"=\>"read", "access"=\>"false" }`
 
 Or
 
--   -   {"layer\_id"=\>"58", "verb"=\>"write", "access"=\>"false"}
+`{"layer\_id"=\>"58", "verb"=\>"write", "access"=\>"false"}`
 
 Removing a user from a collection
 ---------------------------------
 
 To delete a user's membership from a collection, do a DELETE to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/memberships/<USER-ID>.json
+- <http://servername/api/collections/:collection\_id/memberships/:user\_id.json>
 
-Setting site access
+Setting site access - OBSOLETE
 -------------------
 
-For setting access to all layers in an especific site to a user, you should do a POST to:
+For setting access to all layers in an specific site to a user, you should do a POST to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/sites\_permission
+- <http://servername/collections/:collection\_id/sites\_permission
 
 With parameters:
 
-,
-
-`    "write"=>{`
-`      "all_sites"=>"false", `
-`      "some_sites"=>{`
-`        "0"=>{"id"=>"8376", "name"=>"Site 3"}}}}}`
-
-}}}
+```
+    "write"=>{
+      "all_sites"=>"false",
+      "some_sites"=>{
+        "0"=>{"id"=>"8376", "name"=>"Site 3"}
+      }
+    }
+```
 
 This means that the user with internal ID=1 will be able to see all properties of sites 3 and 4 (with internal IDs = 8376 and 11487) but will be only able to modify the Site 3's data.
