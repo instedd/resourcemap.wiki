@@ -1,18 +1,18 @@
 Table of Contents
 =================
 
-\<<toc>\>
+<<toc>>
 
 Accessing the API
 =================
 
-The APIs authenticates with HTTP basic, and you must provide a user email and password.
+The APIs can authenticate with HTTP basic, for which you must provide a user email and password, or through the unified system for InSTEDD Platform which is handled through the GUISSO gem. 
 
 For long-term system integration, you may want to create a user that is only used for API purposes so it is less affected by resetting passwords, permission changes, etc than a person.
 
--   -   API in within internal staging releases is subject to changes without versioning. Changes to public releases will be versioned and documented. The documentation below may be out of sync with any specific deployed version in staging.
+- API in within internal staging releases is subject to changes without versioning. Changes to public releases will be versioned and documented. The documentation below may be out of sync with any specific deployed version in staging.
 
-If you have questions or find issues please feel free to contact discuss here: [InSTEDD Technology Users Community (Google Group)](https://groups.google.com/forum/#!forum/instedd-tech "wikilink")\*\*
+If you have questions or find issues please feel free to contact discuss here: [InSTEDD Technology Users Community (Google Group)](https://groups.google.com/forum/#!forum/instedd-tech "wikilink")
 
 Getting your collection ID
 ==========================
@@ -25,58 +25,52 @@ Unless you want to use discovery APIs, you can get started by
 
 You can get your collections by querying
 
--   -   /collections.json\*\*
+- /api/collections.json
 
 Format
 ------
 
 The format can be specified by the extension of the request. For example,
 
--   -   <http://servername/api/collections/350.json>\*\*
-
-<!-- -->
-
--   -   <http://servername/api/collections/350.rss>\*\*
-
-<!-- -->
-
--   -   <http://servername/api/collections/350.csv>\*\*
+- <http://servername/api/collections/350.json>
+- <http://servername/api/collections/350.rss>
+- <http://servername/api/collections/350.csv>
 
 The GeoJSON format has a different URL:
 
--   -   <http://servername/api/collections/350/geo.json>\*\*
+- <http://servername/api/collections/350/geo.json>
 
 ### GeoRSS
 
-The RSS return format fulfills the GeoRSS specification using the //http://www.w3.org/2003/01/geo/wgs84\_pos// namespace, and latitude and longitude fields are presented in <geo:lat> and <geo:long> elements corresponding to that namespace. This makes it easy to consume the data from GeoRSS compatible tools. Keep in mind the consuming application will need to provide the login credentials unless the collection has a public layer.
+The RSS return format fulfils the GeoRSS specification using the //http://www.w3.org/2003/01/geo/wgs84\_pos// namespace, and latitude and longitude fields are presented in <geo:lat> and <geo:long> elements corresponding to that namespace. This makes it easy to consume the data from GeoRSS compatible tools. Keep in mind the consuming application will need to provide the login credentials unless the collection has a public layer.
 
 Queries
 =======
 
-//Note: For these examples we will assume you have an Collection ID of 350//
+*Note: For these examples we will assume you have an Collection ID of 350*
 
-Getting all sites in a collection: \*\*/api/collections/350.json\*\*
+Getting all sites in a collection: **/api/collections/350.json**
 
 Filtering
 ---------
 
-ResourceMap allows filtering sites by all kinds of properties defined in the collection. It also allows counting, sorting and paging.
+ResourceMap allows filtering sites by every kind of property defined in the collection. It also allows counting, sorting and paging.
 
-[More information here](https://bitbucket.org/instedd/resource_map/wiki/API%20for%20Filtering "wikilink")
+[More information here](https://github.com/instedd/resourcemap/wiki/API%20for%20Filtering "wikilink")
 
 A count of items in the collection can be obtained by calling:
 
--   -   api/collections/350/count.json\*\*
+- /api/collections/350/count.json
 
 Getting one site
 ================
 
 You can retrieve only one item by ID the following way:
 
--   -   /api/sites/<id>.json\*\*
-    -   /api/sites/<id>.rss\*\*
+- /api/sites/<id>.json
+- /api/sites/<id>.rss
 
-//Note: The ID field is the internal system ID of the item, not some field you created and treat as an ID field.//
+*Note: The ID field is the internal system ID of the item, not some field you created and treat as an ID field.*
 
 Versioning
 ==========
@@ -85,13 +79,13 @@ ResourceMap stores a site version every time a change is made. These versions ar
 
 To get all histories of a site:
 
--   -   GET <http://servername/api/collections/:collection_id/sites/:site_id/histories.json> \*\*
+- GET <http://servername/api/collections/:collection_id/sites/:site_id/histories.json>
 
 To get a particular site's version:
 
--   -   GET <http://servername/api/collections/:collection_id/sites/:id/histories.json?version>=:version\_number \*\*
+- GET <http://servername/api/collections/:collection_id/sites/:id/histories.json?version>=:version\_number
 
-//Note: You need to be the admin of the collection to be allowed to query site histories//
+*Note: You need to be the admin of the collection to be allowed to query site histories*
 
 Sample return data:
 
@@ -100,11 +94,11 @@ GET to <http://servername/api/collections/428/sites/119815/histories.json?versio
 Metadata
 ========
 
-//Note: You need to be the admin of the collection to be allowed to query the metadata information//
+*Note: You need to be the admin of the collection to be allowed to query the metadata information*
 
 You can get a definition of your layer metadata here:
 
--   -   /collections/350/layers.json\*\*
+- /api/collections/350/layers.json
 
 This will return all metadata about fields (codes, lookup values and codes, etc) in the collection with ID = 350, grouped in layers.
 
@@ -115,37 +109,35 @@ Security Info
 
 You can get which users have access to which layers here:
 
--   -   /collections/350/memberships.json\*\*
+- /api/collections/350/memberships.json
 
 This will return all the users that have access to the system collection with ID= 350, and their permissions to read and write to different layers and sites. Of course, accessing this information is only possible if the login used in the request has permissions as an owner of the collection.
 
 This is a sample return data for membership's query:
 
-,
-
-` {"user_id":7,"user_display_name":"user3@mail.com","admin":false,`
-`   "layers":[],`
-`   "sites":{`
-`     "read":{`
-`       "all_sites":false,`
-`       "some_sites":[`
-`         {"id":"8376","name":"Site 3"},`
-`         {"id":"11487","name":"Site 4"}]},`
-`     "write":{`
-`       "all_sites":false,`
-`       "some_sites":[`
-`         {"id":"11487","name":"Site 4"}]}}}]`
-
-}}}
+```
+{"user_id":7,"user_display_name":"user3@mail.com","admin":false,
+   "layers":[],
+   "sites":{
+     "read":{
+       "all_sites":false,
+       "some_sites":[
+         {"id":"8376","name":"Site 3"},
+         {"id":"11487","name":"Site 4"}]},
+     "write":{
+       "all_sites":false,
+       "some_sites":[
+         {"id":"11487","name":"Site 4"}]}}}]
+```
 
 Example Return Data
 ===================
 
 Here are some examples so you can see the JSON and RSS formats:
 
--   -   /api/collections/350.json\*\*
+- /api/collections/350.json
 
--   -   /api/collections/350.rss\*\*
+- /api/collections/350.rss
 
 GeoJson Example with one site only:
 
@@ -154,13 +146,13 @@ Activity Stream
 
 You can query the activity rss feed for your collections via API.
 
-The URL is \*\*/api/activity.rss\*\*
+The URL is **/api/activity.rss**
 
 This feed will show all user's activity in all collections in which you are a member.
 
 Optionally you can specify in what kind of activities and in which collections are you interested.
 
--   -   /api/activity.rss?collection\_ids[]=32&collection\_ids[]=31\*\* : filters all kind of activity in collection with internal id 32 or 31
+- /api/activity.rss?collection\_ids[]=32&collection\_ids[]=31 : filters all kind of activity in collection with internal id 32 or 31
 
 The options for filtering kind of activity are:
 
@@ -174,9 +166,9 @@ The options for filtering kind of activity are:
 -   site,changed
 -   site,deleted
 
-For exaple:
+For example:
 
--   -   /api/activity.rss?kinds[]=site,deleted&kinds[]=layer,deleted\*\* : filters sites and layer delete action of all users in all collections.
+- /api/activity.rss?kinds[]=site,deleted&kinds[]=layer,deleted : filters sites and layer delete action of all users in all collections.
 
 You can also combine collection\_ids and kinds in the same query.
 
@@ -188,43 +180,43 @@ Single property update in Site
 
 You can update a single property in a Site you should do a POST to:
 
--   -   <http://servername/sites/><SITE-ID>/update\_property.json
+- http://servername/sites/:site\_id/update\_property.json
 
-//Note: SITE-ID is the internal system ID of the site
+//Note: site_id is the internal system ID of the site
 
 And you should pass the parameters you want to update:
 
--   -   ?es\_code=350&value=Mr. Richard
+- ?es\_code=350&value=Mr. Richard
 
-// 350 is the propery internal ID and Mr. Richard is the new value for the property
+// 350 is the property internal ID and Mr. Richard is the new value for the property
 
 ### Param format
 
--   -   -   Text Fields: \*\* ?es\_code=350&value=Changed Text
+- Text Fields: ?es\_code=350&value=Changed Text
 
--   -   -   Numeric Fields: \*\* ?es\_code=350&value=1234
+- Numeric Fields: ?es\_code=350&value=1234
 
--   -   -   Select One Fields: \*\* ?es\_code=350&value=2 // 2 is the internal ID for the option
+- Select One Fields: ?es\_code=350&value=2 // 2 is the internal ID for the option
 
--   -   -   Select Many Fields: \*\* ?es\_code=350&value[]=2&value[]=1 // 1 and 2 are the internal ID for the options
+- Select Many Fields: ?es\_code=350&value[]=2&value[]=1 // 1 and 2 are the internal ID for the options
 
--   -   -   Hierarchy Fields: \*\* ?es\_code=350&value[]=2 // 2 is the internal ID for the hierarchy
+- Hierarchy Fields: ?es\_code=350&value[]=2 // 2 is the internal ID for the hierarchy
 
--   -   -   Date Fields: \*\* ?es\_code=350&value[]=12/26/2012 // The date is in MM/DD/YYYY format
+- Date Fields: ?es\_code=350&value[]=12/26/2012 // The date is in MM/DD/YYYY format
 
--   -   -   Site Fields: \*\* ?es\_code=350&value=12456 // 12456 is the referred Site internal ID
+- Site Fields: ?es\_code=350&value=12456 // 12456 is the referred Site internal ID
 
--   -   -   User Fields: \*\* ?es\_code=350&value=mail@user.com // mail@user.com is the user's email
+- User Fields: ?es\_code=350&value=mail@user.com // mail@user.com is the user's email
 
--   -   -   Email Fields: \*\* ?es\_code=350&value=mail@mail.com
+- Email Fields: ?es\_code=350&value=mail@mail.com
 
--   -   -   Phone Fields: \*\* ?es\_code=350&value=15555555555
+- Phone Fields: ?es\_code=350&value=15555555555
 
 ### Deleting values
 
 For deleting the field's value, simply do not pass the parameter "value".
 
--   -   ?es\_code=350\*\* : will delete the value for property with internal ID = 350.
+- ?es\_code=350 : will delete the value for property with internal ID = 350.
 
 This works for all field's types.
 
@@ -233,26 +225,26 @@ Changing Site's name or location
 
 For changing name or location, you should do a PUT to:
 
--   -   <http://servername/collections/><COLLECTION-ID>/sites/<SITE-ID>.json
+- http://servername/collections/:collection\_id/sites/:site\_id.json
 
 With parameters:
 
--   -   "site"=\>"{\\"name\\":\\"New Site Name\\"}
+- "site": {"name": "New Site Name"}
 
 or:
 
--   -   "site"=\>"{\\"lat\\":-12.834253993970767,\\"lng\\":30.15640980316266}
+- "site": {"lat": -12.834253993970767, "lng": 30.15640980316266}
 
 Full update
 -----------
 
 For changing more than one property, you should do a PUT to
 
--   -   <http://servername/collections/:COLLECTION_ID/sites/:SITE_ID.json>
+- <http://servername/collections/:collection\_id/sites/:site\_id.json>
 
 With parameters:
 
--   -   "site"=\>"{\\"id\\":<SITE-ID>,\\"name\\":\\"New Site Name\\",\\"lat\\":-12.83425399397077,\\"lng\\":30.15640980316266,\\"properties\\":{\\"206\\":\\"new text value\\",\\"207\\":\\"12345\\",\\"208\\":2}}
+"site": {"id": :site\_id, "name": "New Site Name", "lat": -12.83425399397077, "lng": 30.15640980316266, "properties": {"206": "new text value", "207": "12345", "208": 2}}
 
 Each property value format depends on the field's type. The format is specified in "Param format" section.
 
@@ -261,7 +253,8 @@ Partial update
 
 The action you need to use is
 
-`**`[`http://servername/collections/:collection_id/sites/:site_id/partial_update`](http://servername/collections/:collection_id/sites/:site_id/partial_update)`** via POST`
+<http://servername/collections/:collection_id/sites/:site_id/partial_update>
+**via POST**
 
 Using this one parameters included in the request are updated and the ones that are not present are not modified.
 
@@ -272,11 +265,11 @@ Create Site
 
 You can create a new site by issuing a POST to:
 
-<http://SERVER_NAME/collections/COLLECTION_ID/sites.json>
+<http://servername/api/collections/:collection\_id/sites.json>
 
 Example URL:
 
-<http://resourcemap.instedd.org/collections/485/sites.json>
+<http://resourcemap.instedd.org/api/collections/485/sites.json>
 
 Authentication mechanism: Basic (see [Accessing the API](REST_API#!accessing-the-api "wikilink"))
 
@@ -285,17 +278,17 @@ Content-Type: text/html
 Params
 ------
 
--   -   site (required)\*\*: a JSON object sent as form-data. Sites have some built-in fields (available in every site of every collection in Resource Map) and others which are collection specific.
+- site (required): a JSON object sent as form-data. Sites have some built-in fields (available in every site of every collection in Resource Map) and others which are collection specific.
 
 Built-in fields are:
 
--   name (text): the name of the site to be created. Required.
--   lat (decimal): latitude of the site to be created. Optional.
--   lng (decimal): longitude of the site to be created. Optional.
+  - name (text): the name of the site to be created. Required.
+  - lat (decimal): latitude of the site to be created. Optional.
+  - lng (decimal): longitude of the site to be created. Optional.
 
-Collection specific site fields are inside the \*\*properties\*\* property. Since there are different types of fields (text, numeric, date, etc.), the validation criteria for each value provided inside the \*\*properties\*\* field varies.
+Collection specific site fields are inside the **properties** property. Since there are different types of fields (text, numeric, date, etc.), the validation criteria for each value provided inside the **properties** field varies.
 
-Collection specific site fields are of the form \*\*"FIELD\_ID":"VALUE"\*\*, where FIELD\_ID is an integer. To retrieve field ids of your collection specific site fields see [API for Metadata queries](API for Metadata queries "wikilink").
+Collection specific site fields are of the form **"FIELD\_ID":"VALUE"**, where FIELD\_ID is an integer. To retrieve field ids of your collection specific site fields see [API for Metadata queries](API for Metadata queries "wikilink").
 
 Request
 -------
@@ -455,4 +448,3 @@ With parameters:
 }}}
 
 This means that the user with internal ID=1 will be able to see all properties of sites 3 and 4 (with internal IDs = 8376 and 11487) but will be only able to modify the Site 3's data.
-
