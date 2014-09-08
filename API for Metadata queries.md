@@ -13,7 +13,7 @@ If you need only the fields and not the layers information:
 
 - GET /api/collections/350/fields.json
 
-## OBSOLETE
+### Single field - OBSOLETE
 
 For receiving a single Field (with ID=12):
 
