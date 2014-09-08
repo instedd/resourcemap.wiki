@@ -1,8 +1,3 @@
-Table of Contents
-=================
-
-<<toc>>
-
 Accessing the API
 =================
 
@@ -10,7 +5,7 @@ The APIs can authenticate with HTTP basic, for which you must provide a user ema
 
 For long-term system integration, you may want to create a user that is only used for API purposes so it is less affected by resetting passwords, permission changes, etc than a person.
 
-- API in within internal staging releases is subject to changes without versioning. Changes to public releases will be versioned and documented. The documentation below may be out of sync with any specific deployed version in staging.
+**API in within internal staging releases is subject to changes without versioning. Changes to public releases will be versioned and documented. The documentation below may be out of sync with any specific deployed version in staging.**
 
 If you have questions or find issues please feel free to contact discuss here: [InSTEDD Technology Users Community (Google Group)](https://groups.google.com/forum/#!forum/instedd-tech "wikilink")
 
@@ -27,18 +22,22 @@ You can get your collections by querying
 
 - /api/collections.json
 
+```json
+[{"created_at":"2012-03-27T07:40:06Z","description":"","id":350,"lat":"-2.002419","lng":"29.933107","name":"Hospitals","public":null,"updated_at":"2012-03-28T07:58:02Z"}]
+```
+
 Format
 ------
 
 The format can be specified by the extension of the request. For example,
 
-- <http://servername/api/collections/350.json>
-- <http://servername/api/collections/350.rss>
-- <http://servername/api/collections/350.csv>
+- /api/collections/350.json
+- /api/collections/350.rss
+- /api/collections/350.csv
 
 The GeoJSON format has a different URL:
 
-- <http://servername/api/collections/350/geo.json>
+- /api/collections/350/geo.json
 
 ### GeoRSS
 
@@ -79,17 +78,50 @@ ResourceMap stores a site version every time a change is made. These versions ar
 
 To get all histories of a site:
 
-- GET <http://servername/api/collections/:collection_id/sites/:site_id/histories.json>
+- GET /api/collections/:collection_id/sites/:site_id/histories.json
 
 To get a particular site's version:
 
-- GET <http://servername/api/collections/:collection_id/sites/:id/histories.json?version=:version\_number
+- GET /api/collections/:collection_id/sites/:id/histories.json?version=:version\_number
 
 *Note: You need to be the admin of the collection to be allowed to query site histories*
 
 Sample return data:
 
-GET to <http://servername/api/collections/428/sites/119815/histories.json?version=3>
+GET to /api/collections/428/sites/119815/histories.json?version=3
+
+Sample return data:
+
+GET to /api/collections/428/sites/119815/histories.json?version=3
+```ruby
+[{
+  collection_id: 428,
+  name: "angola",
+  lat: "-12.892942",
+  lng: "16.776647",
+  created_at: "2013-10-29T20:07:07Z",
+  updated_at: "2013-10-31T21:14:42Z",
+  properties: {
+    1561: 2.34,
+    1562: 2,
+    1563: true,
+    1564: 2,
+    1565: [
+      3,
+      1,
+      2
+    ],
+    1573: "100001-8",
+    1574: "2"
+  },
+  valid_since: "2013-10-29T20:07:07Z",
+  valid_to: "2013-10-31T21:14:42Z",
+  site_id: 119815,
+  uuid: "cc33e476-4879-4096-a5e5-1baf8fd2af0b",
+  version: 3,
+  user: "paul@gmail.com"
+}]
+```
 
 Metadata
 ========
@@ -115,19 +147,33 @@ This will return all the users that have access to the system collection with ID
 
 This is a sample return data for membership's query:
 
-```
-{"user_id":7,"user_display_name":"user3@mail.com","admin":false,
-   "layers":[],
-   "sites":{
-     "read":{
-       "all_sites":false,
-       "some_sites":[
-         {"id":"8376","name":"Site 3"},
-         {"id":"11487","name":"Site 4"}]},
-     "write":{
-       "all_sites":false,
-       "some_sites":[
-         {"id":"11487","name":"Site 4"}]}}}]
+```json
+[
+  {"user_id":2,"user_display_name":"user2@mail.com","admin":true,"layers":[],"sites": {"read":null,"write":null}},
+  {"user_id":1,"user_display_name":"user1@mail.com","admin":false,
+    "layers":[
+      {"layer_id":53,"read":true,"write":false},
+      {"layer_id":56,"read":true,"write":true},
+      {"layer_id":58,"read":true,"write":false}],
+    "sites":{
+      "write":{
+        "all_sites":false,
+        "some_sites":[
+          {"id":"8376","name":"Site 3"}]},
+      "read":{"all_sites":true,"some_sites":[]}}},
+  {"user_id":7,"user_display_name":"user3@mail.com","admin":false,
+    "layers":[],
+    "sites":{
+      "read":{
+        "all_sites":false,
+        "some_sites":[
+          {"id":"8376","name":"Site 3"},
+          {"id":"11487","name":"Site 4"}]},
+      "write":{
+        "all_sites":false,
+        "some_sites":[
+          {"id":"11487","name":"Site 4"}]}}}
+]
 ```
 
 Example Return Data
@@ -137,9 +183,165 @@ Here are some examples so you can see the JSON and RSS formats:
 
 - /api/collections/350.json
 
+```json
+{
+    "name": "Hospitals",
+    "totalPages": 1,
+    "sites": [
+        {
+            "id": 17442,
+            "name": "Sunshine Hospital",
+            "createdAt": "2012-03-28T07:55:56+00:00",
+            "updatedAt": "2012-03-28T07:55:56+00:00",
+            "lat": -1.901301,
+            "long": 30.418267,
+            "properties": {
+                "Color": "1",
+                "Services": [
+                    "XR",
+                    "OBG"
+                ],
+                "NUMBEDS": "20",
+                "MGR": "Mr. Richard"
+            },
+            "groups": [ ]
+        },
+        {
+            "id": 17443,
+            "name": "Butare Family Hospital",
+            "createdAt": "2012-03-28T07:57:05+00:00",
+            "updatedAt": "2012-03-28T07:57:05+00:00",
+            "lat": -2.602733,
+            "long": 29.737324,
+            "properties": {
+                "Color": "1",
+                "Services": [
+                    "XR"
+                ],
+                "NUMBEDS": "30",
+                "MGR": "Mr. Daniel"
+            },
+            "groups": [ ]
+        },
+        {
+            "id": 17444,
+            "name": "Musanze Hospital",
+            "createdAt": "2012-03-28T07:58:01+00:00",
+            "updatedAt": "2012-03-28T07:58:01+00:00",
+            "lat": -1.503223,
+            "long": 29.643731,
+            "properties": {
+                "Color": "3",
+                "Services": [
+                    "XR",
+                    "OBG",
+                    "TR"
+                ],
+                "NUMBEDS": "55",
+                "MGR": "Mrs. Liz"
+            },
+            "groups": [ ]
+        }
+    ]
+}
+```
+
 - /api/collections/350.rss
 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#" xmlns:rm="http://resourcemap.instedd.org/api/1.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hospitals</title>
+    <item>
+      <title>Sunshine Hospital</title>
+      <pubDate>2012-03-28T07:55:56+00:00</pubDate>
+      <link>http://resmap-stg.instedd.org/api/sites/17442.rss</link>
+      <guid>http://resmap-stg.instedd.org/api/sites/17442.rss</guid>
+      <geo:lat>-1.901301</geo:lat>
+      <geo:long>30.418267</geo:long>
+      <rm:properties>
+        <rm:Color>1</rm:Color>
+        <rm:Services>["XR", "OBG"]</rm:Services>
+        <rm:NUMBEDS>20</rm:NUMBEDS>
+        <rm:MGR>Mr. Richard</rm:MGR>
+      </rm:properties>
+    </item>
+    <item>
+      <title>Butare Family Hospital</title>
+      <pubDate>2012-03-28T07:57:05+00:00</pubDate>
+      <link>http://resmap-stg.instedd.org/api/sites/17443.rss</link>
+      <guid>http://resmap-stg.instedd.org/api/sites/17443.rss</guid>
+      <geo:lat>-2.602733</geo:lat>
+      <geo:long>29.737324</geo:long>
+      <rm:properties>
+        <rm:Color>1</rm:Color>
+        <rm:Services>["XR"]</rm:Services>
+        <rm:NUMBEDS>30</rm:NUMBEDS>
+        <rm:MGR>Mr. Daniel</rm:MGR>
+      </rm:properties>
+    </item>
+    <item>
+      <title>Musanze Hospital</title>
+      <pubDate>2012-03-28T07:58:01+00:00</pubDate>
+      <link>http://resmap-stg.instedd.org/api/sites/17444.rss</link>
+      <guid>http://resmap-stg.instedd.org/api/sites/17444.rss</guid>
+      <geo:lat>-1.503223</geo:lat>
+      <geo:long>29.643731</geo:long>
+      <rm:properties>
+        <rm:Color>3</rm:Color>
+        <rm:Services>["XR", "OBG", "TR"]</rm:Services>
+        <rm:NUMBEDS>55</rm:NUMBEDS>
+        <rm:MGR>Mrs. Liz</rm:MGR>
+      </rm:properties>
+    </item>
+  </channel>
+</rss>
+```
+
 GeoJson Example with one site only:
+
+```json
+{
+   "type":"Feature",
+   "geometry":null,
+   "properties":{
+      "features":{
+         "type":"FeatureCollection",
+         "features":[
+            {
+               "type":"Feature",
+               "geometry":{
+                  "type":"Point",
+                  "coordinates":[
+                     30.418267,
+                     -1.901301
+                  ]
+               },
+               "id":17442,
+               "properties":{
+                  "name":"Sunshine Hospital",
+                  "createdAt":"2012-03-28T07:55:56+00:00",
+                  "updatedAt":"2012-05-08T14:42:25+00:00",
+                  "properties":{
+                     "Color":"1",
+                     "Services":[
+                        "XR",
+                        "OBG"
+                     ],
+                     "NUMBEDS":"20",
+                     "MGR":"Mr. Richard"
+                  }
+               }
+            }
+         ]
+      },
+      "name":"Hospitals",
+      "count":3,
+      "totalPages":1
+   }
+}
+```
 
 Activity Stream
 ===============
@@ -180,7 +382,7 @@ Single property update in Site
 
 You can update a single property in a Site you should do a POST to:
 
-- http://servername/api/sites/:site\_id/update\_property.json
+- /api/sites/:site\_id/update\_property.json
 
 *Note: site_id is the internal system ID of the site*
 
@@ -225,7 +427,7 @@ Changing Site's name or location - OBSOLETE
 
 For changing name or location, you should do a PUT to:
 
-- http://servername/collections/:collection\_id/sites/:site\_id.json
+- /collections/:collection\_id/sites/:site\_id.json
 
 With parameters:
 
@@ -240,12 +442,12 @@ Full update - OBSOLETE
 
 For changing more than one property, you should do a PUT to
 
-- <http://servername/collections/:collection\_id/sites/:site\_id.json>
+- /collections/:collection\_id/sites/:site\_id.json
 
 With parameters:
 
-```
-"site": {"id": :site\_id, "name": "New Site Name", "lat": -12.83425399397077, "lng": 30.15640980316266, "properties": {"206": "new text value", "207": "12345", "208": 2}}
+```json
+{"site": {"id": :site_id, "name": "New Site Name", "lat": -12.83425399397077, "lng": 30.15640980316266, "properties": {"206": "new text value", "207": "12345", "208": 2}}}
 ```
 
 Each property value format depends on the field's type. The format is specified in "Param format" section.
@@ -255,7 +457,7 @@ Partial update
 
 The action you need to use is
 
-- <http://servername/api/sites/:site_id/partial_update.json>
+- /api/sites/:site_id/partial_update.json
 **via POST**
 
 Through this action those parameters included in the request are updated, but not the ones that are not present.
@@ -269,31 +471,31 @@ All sites matching the search parameters will be updates according to an updates
 
 POST to
 
-- <http://servername/api/collections/:collection\_id/update\_sites>
+- /api/collections/:collection\_id/update\_sites
 
 with the collection's id, those filters you want to select sites to update from and an updates hash for those properties to be changed as parameters.
 
 Example:
 
-`{"id" =\> :collection\_id, "name" =\> 'Regional Hospital', "updates" =\> {"properties" =\> { "active" =\> true }}}`
+`{"id" => :collection_id, "name" => 'Regional Hospital', "updates" => {"properties" => { "active" => true }}}`
 
 Create Site
 ===========
 
 You can create a new site by issuing a POST to:
 
-- <http://servername/api/collections/:collection\_id/sites.json>
+- /api/collections/:collection\_id/sites.json
 
 Example URL:
 
-- <http://resourcemap.instedd.org/api/collections/485/sites.json>
+- /api/collections/485/sites.json
 
 Authentication mechanism: Basic (see [Accessing the API](REST_API#!accessing-the-api "wikilink"))
 
 Params
 ------
 
-- site (required): a JSON object sent as form-data. Sites have some built-in fields (available in every site of every collection in Resource Map) and others which are collection specific.
+**site (required)**: a JSON object sent as form-data. Sites have some built-in fields (available in every site of every collection in Resource Map) and others which are collection specific.
 
 Built-in fields are:
 
@@ -310,6 +512,19 @@ Request
 
 Here's an example raw HTTP request that creates a site on an example collection:
 
+```
+POST /collections/485/sites.json HTTP/1.1
+Host: resourcemap.instedd.org
+Authorization: Basic (YOUR BASIC AUTH ENCODED CREDENTIALS)
+Cache-Control: no-cache
+
+----WebKitFormBoundaryE19zNvXGzXaLvS5C
+Content-Disposition: form-data; name="site"
+
+{"name":"New Site","lat":-12.83425399397077,"lng":30.15640980316266,"properties":{"2000":"new text value","2001":"12345","2002":"2"}}
+----WebKitFormBoundaryE19zNvXGzXaLvS5C
+```
+
 Remarks:
 
 -   Notice the format of the Authorization header, which is where we state that we're using Basic Auth.
@@ -322,12 +537,33 @@ Response
 
 If the request to create a site succeeds, Resource Map will return a JSON object with the complete representation of the site just created.
 
+```json
+{
+    "collection_id": 485,
+    "created_at": "2013-11-20T20:06:35Z",
+    "id": 116195,
+    "id_with_prefix": "NB3",
+    "lat": "-12.83425399397077",
+    "lng": "30.15640980316266",
+    "location_mode": "automatic",
+    "name": "New Site",
+    "properties": {
+        "2000": "new text value",
+        "2001": 12345,
+        "2002": 2
+    },
+    "updated_at": "2013-11-20T20:06:35Z",
+    "uuid": "29e6f5bb-d072-4a20-9fb1-54bf04589d57",
+    "version": 1
+}
+```
+
 Delete Site
 ===========
 
 For deleting a site, do a DELETE to:
 
--  <http://servername/sites/:site\_id>
+-  api/sites/:site\_id
 
 Metadata Update
 ===============
@@ -341,11 +577,139 @@ To create a new layer, do a POST to:
 
 //Note: You need to set the Content-Type Header to "application/json"
 
-- <http://servername/api/collections/:collection\_id/layers.json>
+- /api/collections/:collection\_id/layers.json
 
 Parameters:
 
-?
+```json
+{
+   "layer":{
+      "name":"New Layer",
+      "ord":"1",
+      "fields_attributes":{
+         "0":{
+            "name":"Text Field",
+            "code":"text_field_code",
+            "kind":"text",
+            "ord":"1"
+         },
+         "1":{
+            "name":"Numeric Field",
+            "code":"numeric_field_code",
+            "kind":"numeric",
+            "ord":"2"
+         },
+         "2":{
+            "name":"Select One",
+            "code":"select_field_one_code",
+            "kind":"select_one",
+            "ord":"3",
+            "config":{
+               "options":{
+                  "0":{
+                     "id":"1",
+                     "code":"opt_1_code",
+                     "label":"Option 1 Label"
+                  },
+                  "1":{
+                     "id":"2",
+                     "code":"opt_2_code",
+                     "label":"Option 2 Label"
+                  }
+               }
+            }
+         },
+         "3":{
+            "name":"Select Many",
+            "code":"select_field_many_code",
+            "kind":"select_many",
+            "ord":"4",
+            "config":{
+               "options":{
+                  "0":{
+                     "id":"1",
+                     "code":"opt_1_code",
+                     "label":"Option 1 Label"
+                  },
+                  "1":{
+                     "id":"2",
+                     "code":"opt_2_code",
+                     "label":"Option 2 Label"
+                  }
+               }
+            }
+         },
+         "4":{
+            "name":"Hierarchy ",
+            "code":"hierachy_field_code",
+            "kind":"hierarchy",
+            "ord":"5",
+            "config":{
+               "hierarchy":{
+                  "0":{
+                     "order":"1",
+                     "id":"code_1",
+                     "name":"Dad",
+                     "sub":{
+                        "0":{
+                           "order":"2",
+                           "id":"code_2",
+                           "name":"Son"
+                        },
+                        "1":{
+                           "order":"3",
+                           "id":"code_3",
+                           "name":"Bro"
+                        }
+                     }
+                  }
+               }
+            }
+         },
+         "5":{
+            "name":"Date ",
+            "code":"date_field_code",
+            "kind":"date",
+            "ord":"6"
+         },
+         "6":{
+            "name":"Site",
+            "code":"site_field_code",
+            "kind":"site",
+            "ord":"7"
+         },
+         "7":{
+            "name":"User",
+            "code":"user_field_code",
+            "kind":"user",
+            "ord":"8"
+         },
+         "8":{
+            "name":"Email",
+            "code":"email_field_code",
+            "kind":"email",
+            "ord":"9"
+         },
+         "9":{
+            "name":"Phone",
+            "code":"phone_field_code",
+            "kind":"phone",
+            "ord":"10"
+         },
+         "10":{
+            "ord":"11",
+            "name":"Identifier",
+            "code":"identifier_field_code",
+            "kind":"identifier",
+            "config":{
+               "context":"field_context",
+               "agency":"field_agency"
+            }
+         }
+      }
+   }
+}
+```
 
 This will create a new field for each type.
 
@@ -354,7 +718,7 @@ Updating existing Layer
 
 To update an existing layer, you should do a PUT to:
 
-- <http://servername/collections/:collection\_id/layers/:layer\_id.json>
+- /api/collections/:collection\_id/layers/:layer\_id.json
 
 *Note: You need to set the Content-Type Header to "application/json"*
 
@@ -362,14 +726,153 @@ To update an existing layer, you should do a PUT to:
 
 Parameters:
 
-?
+```json
+{
+   "layer":{
+      "id":"59",
+      "name":"Existing Layer",
+      "ord":"1",
+      "fields_attributes":{
+         "0":{
+            "id":"241",
+            "name":"Text Field New Name",
+            "code":"text_field_code",
+            "kind":"text",
+            "ord":"1",
+            "layer_id":"59"
+         },
+         "1":{
+            "id":"242",
+            "name":"Numeric Field",
+            "code":"numeric_field_code",
+            "kind":"numeric",
+            "ord":"2",
+            "layer_id":"59"
+         },
+         "2":{
+            "id":"243",
+            "name":"Select One",
+            "code":"select_field_one_code",
+            "kind":"select_one",
+            "ord":"3",
+            "layer_id":"59",
+            "config":{
+               "options":{
+                  "0":{
+                     "id":"1",
+                     "code":"opt_1_code",
+                     "label":"Option 1 Label"
+                  },
+                  "1":{
+                     "id":"2",
+                     "code":"opt_2_code",
+                     "label":"Option 2 Label"
+                  }
+               }
+            }
+         },
+         "3":{
+            "id":"244",
+            "name":"Select Many",
+            "code":"select_field_many_code",
+            "kind":"select_many",
+            "ord":"4",
+            "layer_id":"59",
+            "config":{
+               "options":{
+                  "0":{
+                     "id":"1",
+                     "code":"opt_1_code",
+                     "label":"Option 1 Label"
+                  },
+                  "1":{
+                     "id":"2",
+                     "code":"opt_2_code",
+                     "label":"Option 2 Label"
+                  }
+               }
+            }
+         },
+         "4":{
+            "id":"245",
+            "name":"Hierarchy ",
+            "code":"hierachy_field_code",
+            "kind":"hierarchy",
+            "ord":"5",
+            "layer_id":"59",
+            "config":{
+               "hierarchy":{
+                  "0":{
+                     "order":"1",
+                     "id":"code_1",
+                     "name":"Dad",
+                     "sub":{
+                        "0":{
+                           "order":"2",
+                           "id":"code_2",
+                           "name":"Son"
+                        },
+                        "1":{
+                           "order":"3",
+                           "id":"code_3",
+                           "name":"Bro"
+                        }
+                     }
+                  }
+               }
+            }
+         },
+         "5":{
+            "id":"246",
+            "name":"Date ",
+            "code":"date_field_code",
+            "kind":"date",
+            "ord":"6",
+            "layer_id":"59"
+         },
+         "6":{
+            "id":"247",
+            "name":"Site",
+            "code":"site_field_code",
+            "kind":"site",
+            "ord":"7",
+            "layer_id":"59"
+         },
+         "7":{
+            "id":"248",
+            "name":"User",
+            "code":"user_field_code",
+            "kind":"user",
+            "ord":"8",
+            "layer_id":"59"
+         },
+         "8":{
+            "id":"249",
+            "name":"Email",
+            "code":"email_field_code",
+            "kind":"email",
+            "ord":"9",
+            "layer_id":"59"
+         },
+         "9":{
+            "id":"250",
+            "name":"Phone",
+            "code":"phone_field_code",
+            "kind":"phone",
+            "ord":"10",
+            "layer_id":"59"
+         }
+      }
+   }
+}
+```
 
 Deleting a Layer
 ----------------
 
 To delete an existing layer you should do a DELETE to:
 
-- <http://servername/api/collections/:collection\_id/layers/:layer\_id>
+- /api/collections/:collection\_id/layers/:layer\_id
 
 Security Info Update
 ====================
@@ -383,27 +886,27 @@ To create a new membership to a collection for a user, do a POST to:
 
 - <http://servername/api/collections/:collection\_id/memberships.json>
 
-Parameters: `{"email"=\>"user@email.com", "collection\_id"=\>":collection\_id"}`
+Parameters: `{"email"=>"user@email.com", "collection_id"=>":collection_id"}`
 
 The email must be that of an existing user in the system.
 
 This will return the operation status and the user\_id:
 
-`{"status":"added","user\_id":6,"user\_display\_name":"user@email.com"}`
+`{"status":"added","user_id":6,"user_display_name":"user@email.com"}`
 
 Setting admin permission
 ------------------------
 
 After creating the membership for the user, if you want to make them collection admin you should do a POST to:
 
-- <http://servername/api/collections/:collection\_id/memberships/:user\_id/set\_admin.json>
+- /api/collections/:collection\_id/memberships/:user\_id/set\_admin.json
 
 Revoking admin permission
 -------------------------
 
 Revoking admin permission is similar: Do a POST to:
 
-- <http://servername/api/collections/:collection\_id/memberships/:user_id/unset\_admin.json>
+- /api/collections/:collection\_id/memberships/:user_id/unset\_admin.json
 
 Setting layer access
 --------------------
@@ -412,17 +915,17 @@ Users can have **read** and/or **write** permission to a collection's layer.
 
 A POST to:
 
-- <http://servername/api/collections/:collection\_id/memberships/:user\_id/set\_layer\_access.json>
+- /api/collections/:collection\_id/memberships/:user\_id/set\_layer\_access.json
 
 With parameters:
 
-`{"layer\_id"=\>"58", "verb"=\>"read", "access"=\>"true" }`
+`{"layer_id"=>"58", "verb"=>"read", "access"=>"true" }`
 
 Will create a read permission for the user with internal ID = :user\_id to the layer with internal ID = 58 of the collection with internal ID = :collection\_id. This means that they will be able to see all site's properties inside the layer 58, but won't be able to change them.
 
 With parameters:
 
-`{"layer\_id"=\>"58", "verb"=\>"write", "access"=\>"true"}`
+`{"layer_id"=>"58", "verb"=>"write", "access"=>"true"}`
 
 Will create a write permission for the user with internal ID = :user\_id to the layer with internal ID = 58 of the collection with internal ID = :collection\_id. This means that theyable to modify all site's properties inside the layer 58.
 
@@ -431,39 +934,40 @@ Revoking layer access
 
 You need to do a POST to
 
--  <http://servername/api/collections/:collection\_id/memberships/:user\_id/set\_layer\_access.json>
+-  /api/collections/:collection\_id/memberships/:user\_id/set\_layer\_access.json
 
 With parameters:
 
-`{"layer\_id"=\>"58", "verb"=\>"read", "access"=\>"false" }`
+`{"layer_id"=>"58", "verb"=>"read", "access"=>"false" }`
 
 Or
 
-`{"layer\_id"=\>"58", "verb"=\>"write", "access"=\>"false"}`
+`{"layer_id"=>"58", "verb"=>"write", "access"=>"false"}`
 
 Removing a user from a collection
 ---------------------------------
 
 To delete a user's membership from a collection, do a DELETE to:
 
-- <http://servername/api/collections/:collection\_id/memberships/:user\_id.json>
+- /api/collections/:collection\_id/memberships/:user\_id.json
 
 Setting site access - OBSOLETE
 -------------------
 
 For setting access to all layers in an specific site to a user, you should do a POST to:
 
-- <http://servername/collections/:collection\_id/sites\_permission
+- /collections/:collection\_id/sites\_permission
 
 With parameters:
 
-```
-    "write"=>{
-      "all_sites"=>"false",
-      "some_sites"=>{
-        "0"=>{"id"=>"8376", "name"=>"Site 3"}
-      }
+```ruby
+{ 
+  "write"=> 
+    {"all_sites"=>"false","some_sites"=>
+      {"0"=>{"id"=>"8376","name"=>"Site 3"}
     }
+  }
+}
 ```
 
 This means that the user with internal ID=1 will be able to see all properties of sites 3 and 4 (with internal IDs = 8376 and 11487) but will be only able to modify the Site 3's data.
