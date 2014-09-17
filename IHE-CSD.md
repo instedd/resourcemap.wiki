@@ -27,3 +27,6 @@ CSD specifies a fixed facility schema in "Y.2 CSD Schema" whereas, as you may al
 You can configure that mapping by adding metadata to your collection's fields. Go to your collection's Layer tab and open a field to edit it, then expand the Advanced section. You should see something similar to the image below:
 
 [[resmap_csd_01.png]]
+
+The rest of this document explains how you can map your collection's fields to the schema defined by CSD by adding metadata Key-Value pairs through this interface.
+
