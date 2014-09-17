@@ -4,12 +4,6 @@ You may access your collection's data through Resource Map's IHE CSD API endpoin
 
 http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_CSD_Rev1%201_TI_2013-09-20.pdf
 
-### Example
-
-We've set up an example of a CSD ready collection at [http://resourcemap.instedd.org/en/collections?collection_id=1071](http://resourcemap.instedd.org). 
-
-We made it public so you can follow this doc even if you still haven't signed up to Resource Map. We based most of the examples you'll see below on this collection.
-
 ### CSD Actor
 
 When it comes to CSD, Resource Map plays the role of a Care Services Directory (see "35.1 CSD Actors, Transactions, and Content Modules" in the specs). 
@@ -22,8 +16,12 @@ There are four different kinds of entities that a Care Services Directory may pr
 
 For a comprehensive description of how you should query a Care Services Directory see "3.74.4.1.2 Message Semantics" in the specs). As you can find there, in order to query a directory you're supposed to POST a SOAP message to a known URI. 
 
-In Resource Map, the URI depends on the collection you intend to query. For instance, our CSD Sample collection has id=1071 which results in the following Care Services Directory endpoint URI:
+In Resource Map, the URI depends on the collection you intend to query. For instance, if the collection you want to expose through CSD has id=1071, it results in the following Care Services Directory endpoint URI:
 
 [http://resourcemap.instedd.org/plugin/csd_api/collections/1071/csd_api/get_directory_modifications](http://resourcemap.instedd.org/plugin/csd_api/collections/1071/csd_api/get_directory_modifications)
 
+### Configuration
 
+CSD specifies a fixed facility schema in "Y.2 CSD Schema" whereas, as you may already know, Resource Map lets you design your own schema for your collections. As a consequence, if you want to expose your collection through CSD, you'll have to tell Resource Map how to map your custom schema to the one expected by the CSD profile.
+
+You can configure that mapping by adding metadata to your collection's fields. 
