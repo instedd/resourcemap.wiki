@@ -8,7 +8,7 @@ http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_CSD_Rev1%201_TI_201
 
 We've set up an example of a CSD ready collection at [http://resourcemap.instedd.org/en/collections?collection_id=1071](http://resourcemap.instedd.org). 
 
-We made it public so you can follow this doc even if you still haven't signed up for Resource Map user yet. We based most of the examples you'll see below on this collection.
+We made it public so you can follow this doc even if you still haven't signed up for Resource Map user. We based most of the examples you'll see below on this collection.
 
 ### CSD Actor
 
