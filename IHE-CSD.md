@@ -24,4 +24,6 @@ In Resource Map, the URI depends on the collection you intend to query. For inst
 
 CSD specifies a fixed facility schema in "Y.2 CSD Schema" whereas, as you may already know, Resource Map lets you design your own schema for your collections. As a consequence, if you want to expose your collection through CSD, you'll have to tell Resource Map how to map your custom schema to the one expected by the CSD profile.
 
-You can configure that mapping by adding metadata to your collection's fields. 
+You can configure that mapping by adding metadata to your collection's fields. Go to your collection's Layer tab and open a field to edit it, then expand the Advanced section. You should see something similar to the image below:
+
+
