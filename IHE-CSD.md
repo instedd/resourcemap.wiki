@@ -34,10 +34,16 @@ The rest of this document explains how you can map your collection's fields to t
 
 The table below shows how you should set up Key-Value pairs to have them exposed to their CSD counterparts. You can take a look at the list of CSD fields by reading "Table Y.1-2: Facility Attributes" from the specs.
 
-| CSD Field        | RM Field type           | RM Field metadata  | Other considerations |
-| ------------- |-------------| -----|-----|
-| oid      | Identifier | "CSDType": "facilityOid" | |
-| otherId      | Identifier     |    | RM Maps all identifiers other than the oid to this attribute |
-| zebra stripes | are neat      |    $1 | |
+| CSD Field     | Cardinality | RM Field type | RM Field metadata                | Other considerations |
+| ------------- | ----------- | ------------- | -------------------------------- | -------------------- |
+| oid           | 1..1        | Identifier    | "CSDType": "facilityOid"         |                      |
+| otherId       | 0..n        | Identifier    |                                  | RM maps all identifiers other than the oid to this attribute |
+| codedType     | 1..n        | Select One    | "CSDType": "codedType"           |                      |
+|               |             |               | "codingSchema": Note 1           |                      |
+
+### Mapping notes
 
 
+### Notes
+
+1. **codingSchema** is an attribute of **codedType**, which refers to the source of possible values for a codedType field. For example, if you have a **Select One** field in RM where you choose from a list of country codes you would probably want to set its as: "CSDType":"codedType, "codingSchema":**"ISO 3166-1"**.
