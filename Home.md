@@ -21,7 +21,7 @@ API Reference
 -   Service Core API: [API REST](<https://github.com/instedd/resourcemap/wiki/REST_API> "wikilink")
 -   Change Notification Feed [Changes Feed](<https://github.com/instedd/resourcemap/wiki/Changes-Feed> "wikilink")
 -   FRED API: <https://github.com/facilityregistry/fred-api/blob/master/docs/api_1_1.rst> (See [Using the Facility Registry API in ResourceMap](<https://github.com/instedd/resourcemap/wiki/Using-the-Facility-Registry-API-in-ResourceMap> "wikilink"))
-- [IHE Care Services Discovery (CSD)](<https://github.com/instedd/resourcemap/wiki/CSD> "wikilink")
+- [IHE Care Services Discovery (CSD)](<https://github.com/instedd/resourcemap/wiki/IHE-CSD> "wikilink")
 
 Technical Reference
 -------------------
