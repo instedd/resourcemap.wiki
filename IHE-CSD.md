@@ -43,7 +43,4 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 
 ### Mapping notes
 
-
-### Notes
-
 1. **codingSchema** is an attribute of **codedType**, which refers to the source of possible values for a codedType field. For example, if you have a **Select One** field in RM where you choose from a list of country codes you would probably want to set its as: "CSDType":"codedType, "codingSchema":**"ISO 3166-1"**.
