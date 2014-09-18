@@ -1,4 +1,4 @@
-You may access your collection's data through Resource Map's IHE CSD API endpoint. 
+You can access your collection's data through Resource Map's IHE CSD API endpoint. 
 
 ## Specs 
 
