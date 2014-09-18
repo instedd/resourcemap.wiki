@@ -42,6 +42,7 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 |               |             |               | "codingSchema": See note 1           |                      |
 | primaryName | 1..1 | Built-in Name | | RM maps its built-in Name field to this CSD field.
 | otherName | 0..n | Any | "CSDType": "otherName" ||
+| address | 0..n ||| See section "Mapping addresses" |
 ### Mapping notes
 
 1. **codingSchema** is an attribute of **codedType**, which refers to the source of possible values for a codedType field. For example, if you have a **Select One** field in RM where you choose from a list of country codes you would probably want to set its as: "CSDType":"codedType, "codingSchema":**"ISO 3166-1"**.
