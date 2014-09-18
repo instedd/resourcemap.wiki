@@ -39,7 +39,7 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 | oid           | 1..1        | Identifier    | "CSDType": "facilityOid"         |                      |
 | otherId       | 0..n        | Identifier    |                                  | RM maps all identifiers other than the oid to this attribute |
 | codedType     | 1..n        | Select One    | "CSDType": "codedType"           |                      |
-|               |             |               | "codingSchema": See note 1           |                      |
+|               |             |               | "codingSchema": See "Mapping coded types"           |                      |
 | primaryName | 1..1 | Built-in Name | | RM maps its built-in Name field to this CSD field.
 | otherName | 0..n | Text | "CSDType": "otherName" ||
 | address | 0..n || "CSDAddress": See "Mapping addresses"| An address is a composite of many fields. See section "Mapping addresses". |
@@ -47,6 +47,6 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 | contact | 0..n || "CSDType": "contact" | A contact is a composite of many fields. See section "Mapping contacts". |
 |||| "CSDCode": See "Mapping contacts"||
 
-### Mapping notes
+### Mapping coded types
 
-1. **codingSchema** is an attribute of **codedType**, which refers to the source of possible values for a codedType field. For example, if you have a **Select One** field in RM where you choose from a list of country codes you would probably want to set its as: "CSDType":"codedType, "codingSchema":**"ISO 3166-1"**.
+**codingSchema** is an attribute of **codedType**, which refers to the source of possible values for a codedType field. For example, if you have a **Select One** field in RM where you choose from a list of country codes you would probably want to set its as: "CSDType":"codedType, "codingSchema":**"ISO 3166-1"**.
