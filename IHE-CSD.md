@@ -54,7 +54,9 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 | organizations | 1..n || "CSDOrganization": "" | See section "Mapping organizations." |
 | operatingHours | 0..n || "CSDChildOf": "CSDFacility" | See section "Mapping operating hours." |
 |||| "CSDOperatingHours": "" ||
-
+| record/@created | 1..1 ||| RM maps its internal site creation date timestamp to this CSD attribute. | 
+| record/@updated | 1..1 ||| RM maps its internal site update date timestamp to this CSD attribute. | 
+| record/@status | 1..1 ||| RM currently doesn't support this field and always sends 'Active' for compliance. |
 
 ### Mapping coded types
 
