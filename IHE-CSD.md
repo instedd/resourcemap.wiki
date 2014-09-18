@@ -46,6 +46,10 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 |||| "CSDChildOf": "CSDFacility" ||
 | contact | 0..n || "CSDType": "contact" | A contact is a composite of many fields. See section "Mapping contacts". |
 |||| "CSDCode": See "Mapping contacts"||
+| geoCode | 0..1 | Built-in Location | | RM maps its built-in Lat and Lon fields to this CSD element. |
+| language | 0..n | Select One | "CSDChildOf": "CSDFacility" ||
+|||| "CSDLanguage": "" ||
+|||| "codingSchema": "BCP 47" ||
 
 ### Mapping coded types
 
