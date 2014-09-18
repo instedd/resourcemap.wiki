@@ -44,6 +44,8 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 | otherName | 0..n | Text | "CSDType": "otherName" ||
 | address | 0..n || "CSDAddress": See "Mapping addresses"| An address is a composite of many fields. See section "Mapping addresses". |
 |||| "CSDChildOf": "CSDFacility" ||
+| contact | 0..n || "CSDType": "contact" | A contact is a composite of many fields. See section "Mapping contacts". |
+|||| "CSDCode": See "Mapping contacts"||
 
 ### Mapping notes
 
