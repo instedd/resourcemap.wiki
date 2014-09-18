@@ -50,6 +50,11 @@ The table below shows how you should set up Key-Value pairs to have them exposed
 | language | 0..n | Select One | "CSDChildOf": "CSDFacility" ||
 |||| "CSDLanguage": "" ||
 |||| "codingSchema": "BCP 47" ||
+| contactPoint | 0..n ||| See section "Mapping contact points." |
+| organizations | 1..n || "CSDOrganization": "" | See section "Mapping organizations." |
+| operatingHours | 0..n || "CSDChildOf": "CSDFacility" | See section "Mapping operating hours." |
+|||| "CSDOperatingHours": "" ||
+
 
 ### Mapping coded types
 
