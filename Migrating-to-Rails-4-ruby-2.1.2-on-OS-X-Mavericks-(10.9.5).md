@@ -9,3 +9,5 @@ bundle install
 redis-server &
 rake spec
 ```
+
+Side note: I had issues with my zeromq version. Worked uninstalling all but zeromq22 (brew package) and running `ARCHFLAGS="-arch x86_64" gem install zmq -- --with-zmq-dir=/usr/local/opt/zeromq22` to install the gem
