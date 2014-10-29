@@ -6,11 +6,11 @@ Welcome to the Resource Map repository! We just migrated in from another repo to
 Useful Links
 ------------
 
--   A staging site:
+-   A Staging Site:
 
 <http://resmap-stg.instedd.org/>. Use at your own risk. It may be down. We will delete your data.
 
-- Production Site
+- Production Site:
 
 <http://resourcemap.instedd.org/>
 
