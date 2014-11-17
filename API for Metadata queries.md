@@ -5,7 +5,7 @@ Metadata
 
 You can get a definition of your layer metadata here:
 
-- /collections/350/layers.json
+- /api/collections/350/layers.json
 
 This will return all metadata about fields (codes, lookup values and codes, etc) in the collection with ID = 350, grouped in layers.
 
