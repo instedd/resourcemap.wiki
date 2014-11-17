@@ -392,6 +392,8 @@ And you should pass the parameters you want to update:
 
 350 is the property internal ID and Mr. Richard is the new value for the property
 
+To find the ID of the field you need to update query for layers or fields of your collection. The es\_code required is the numerical ID of the field, not the code or the name. More information on querying metadata here: [API for Metadata queries](https://github.com/instedd/resourcemap/wiki/API-for-Metadata-queries)
+
 ### Param format
 
 - Text Fields: ?es\_code=350&value=Changed Text
