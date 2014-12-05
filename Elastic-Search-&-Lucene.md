@@ -15,7 +15,7 @@ Options for indexing
 Managing Elastic Search (ES) from Resource Map (RM)
 ---------------------------------------------------
 
-We use [Tire](https://github.com/karmi/tire "wikilink") as an interface from our Ruby codebase to our ES storage. To keep our ActiveRecord models tidy, we're using [ActiveSupport concerns](http://api.rubyonrails.org/classes/ActiveSupport/Concern.html "wikilink"), which hold all methods and attributes relevant specifically to ES. At the moment (12/21/2012), we store Collections, Sites and Fields on ES. Each of these types has its own Tire Concern: **Colllection::TireConcern**, **Site::TireConcern** and **Field::TireConcern**.
+We use [ElasticSearch-Ruby](https://github.com/elasticsearch/elasticsearch-ruby "wikilink") as an interface from our Ruby codebase to our ES storage. To keep our ActiveRecord models tidy, we're using [ActiveSupport concerns](http://api.rubyonrails.org/classes/ActiveSupport/Concern.html "wikilink"), which hold all methods and attributes relevant specifically to ES. We store Collections, Sites and Fields on ES. Each of these types has its own ES Concern: **Colllection::ElasticsearchConcern**, **Site::ElasticsearchConcern** and **Field::ElasticsearchConcern**.
 
 Mappings
 --------
