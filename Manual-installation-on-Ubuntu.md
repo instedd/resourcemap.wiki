@@ -69,7 +69,7 @@ Create the installation directory with relaxed permissions (we'll fix them later
 $ sudo mkdir -p /opt/resource_map
 $ cd /opt/resource_map
 $ sudo chmod a+rw .
-$ hg clone https://bitbucket.org/instedd/resource_map .
+$ git clone https://github.com/instedd/resourcemap.git .
 ```
 
 ### Install Ruby gems for ResourceMap ###
