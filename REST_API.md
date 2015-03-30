@@ -176,6 +176,10 @@ This is a sample return data for membership's query:
 ]
 ```
 
+As a user of ResourceMap, permission information can be requested for any collection. Should this user not have access to the collection, the response is an empty object. Otherwise, the membership information will be provided as with the previous endpoint.
+
+- /api/collections/350/memberships/personal.json
+
 Example Return Data
 ===================
 
