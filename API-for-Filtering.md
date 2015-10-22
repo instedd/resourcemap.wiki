@@ -9,6 +9,43 @@ You can apply filter criteria like this:
 
 *Note: if you are filtering by a lookup field, the lookup parameter you must use is the Code of the option and not the label.*
 
+Pagination
+----------
+
+Results are returned by page. 50 results are returned per page. To get the first page of a collection you can submit
+
+**/api/collections/350.json?page=1**
+
+The total amount of pages is returned in the response as `totalPages` in the response. The total amount of sites is returned as `count`.
+
+```
+{
+    "name": "Hospitals",
+    "count": 230,
+    "totalPages": 5,
+    "nextPage": "http://resourcemap.instedd.org/api/collections/350.json?page=2",
+    "sites": [ ... ]
+}
+```
+
+In this scenario the following request will eventually retrieve all the sites.
+
+* **/api/collections/350.json?page=2**
+* **/api/collections/350.json?page=3**
+* **/api/collections/350.json?page=4**
+* **/api/collections/350.json?page=5**
+
+When available, each response will contain also `nextPage` and `previousPage` field with the URL of the next and previous page. This can be used as an alternative to iterate through all pages.
+
+```
+{
+    "nextPage": "http://resourcemap.instedd.org/api/collections/350.json?page=3",
+    "previousPage": "http://resourcemap.instedd.org/api/collections/350.json?page=1",
+}
+```
+
+Pagination can be used together with any filter option listed below.
+
 Filter by Location
 ------------------
 
