@@ -27,7 +27,7 @@ $ sudo /etc/init.d/elasticsearch start
 
 ## Updating ##
 
-Once installed, updating Resourcemap should be straightforward:
+Updating Resourcemap is pretty straightforward:
 
 ```bash
 $ sudo apt-get update
