@@ -197,6 +197,21 @@ With time: `/api/collections/350.json?updated\_since=2012-03-28T07:57:56`
 
 With time zone: `/api/collections/350.json?updated\_since=2012-03-28T06:57:56+01:00`
 
+Filtering by deleted time
+-------------------------
+
+You can filter by the time the item was deleted this way:
+
+- /api/collections/350.json?deleted\_since=2012-03-26
+
+This will return sites that were deleted after that date. This is the only way to query deleted sites, all other queries return non-deleted sites.
+
+Date format is expressed in ISO-8601 so it supports time and timezone options as well:
+
+With time: `/api/collections/350.json?deleted\_since=2012-03-28T07:57:56`
+
+With time zone: `/api/collections/350.json?deleted\_since=2012-03-28T06:57:56+01:00`
+
 Full-text search
 ----------------
 
@@ -224,4 +239,3 @@ Counting Sites
 You can count sites by calling:
 
 - /api/collections/350/count.json
-
