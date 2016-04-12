@@ -1,22 +1,21 @@
-*Note: For these examples we will assume you have an Collection ID of 350*
+> Note: all these examples assume you have an Collection ID of 350.
 
-Filtering
-=========
+# Filtering
 
 You can apply filter criteria like this:
 
-**/api/collections/350.json?NUMBEDS=20**
+`/api/collections/350.json?beds=20`
 
-*Note: if you are filtering by a lookup field, the lookup parameter you must use is the Code of the option and not the label.*
+> Note: **if you are filtering by a lookup field**, the lookup parameter you must use is the **code** of the option and not the label.
 
-Pagination
-----------
 
-Results are returned by page. 50 results are returned per page. To get the first page of a collection you can submit
+## Pagination
 
-**/api/collections/350.json?page=1**
+Results are paginated by Resourcemap. Each page contains 50 results. To get the first page of a collection you can submit:
 
-The total amount of pages is returned in the response as `totalPages` in the response. The total amount of sites is returned as `count`.
+* `/api/collections/350.json?page=1`
+
+The total amount of pages is returned as `totalPages` in the response. The total amount of sites is returned as `count`. For example:
 
 ```
 {
@@ -30,12 +29,12 @@ The total amount of pages is returned in the response as `totalPages` in the res
 
 In this scenario the following request will eventually retrieve all the sites.
 
-* **/api/collections/350.json?page=2**
-* **/api/collections/350.json?page=3**
-* **/api/collections/350.json?page=4**
-* **/api/collections/350.json?page=5**
+* `/api/collections/350.json?page=2`
+* `/api/collections/350.json?page=3`
+* `/api/collections/350.json?page=4`
+* `/api/collections/350.json?page=5`
 
-When available, each response will contain also `nextPage` and `previousPage` field with the URL of the next and previous page. This can be used as an alternative to iterate through all pages.
+When available, each response will contain also `nextPage` and `previousPage` field with the URL to retrieve the next and previous page. This can be used as an alternative to iterate through all pages.
 
 ```
 {
@@ -46,196 +45,183 @@ When available, each response will contain also `nextPage` and `previousPage` fi
 
 Pagination can be used together with any filter option listed below.
 
-Filter by Location
-------------------
 
-(Note: this works exactly the same as Google Maps API)
+## Filter by location
 
-To define a bounding box, pass box=west,south,east,north, where each boundary defines the latitude (north, south) or longitude (east,west) of the bounding box.
+> Note: this works exactly the same as Google Maps API.
 
-The following example restricts a search to (roughly) Colorado:
+To define a bounding box, pass `box=west,south,east,north`, where each boundary defines the latitude (north, south) or longitude (east, west) of the bounding box.
 
-- /api/collections/350.json?box=-109,37,-102,41
+The following example restricts a search to (roughly) Colorado, US:
 
-To define a circular area, pass a center location within the lat and lng parameters, and a radius in meters.
+* `/api/collections/350.json?box=-109,37,-102,41`
+
+To define a circular area, pass a center location within the `lat` and `lng` parameters, and a `radius` in meters.
 
 The following example restricts a search to within 10 kilometers of New York's City Hall:
 
-- /api/collections/350.json?lat=40.7142691&lng=-74.0059729&radius=10000
+* `/api/collections/350.json?lat=40.7142691&lng=-74.0059729&radius=10000`
 
-Another way to specify the previous search:
+You can also specify the radius in kilometers (`km`) and miles (`mi`), so all these are equivalent:
 
-- /api/collections/350.json?lat=40.7142691&lng=-74.0059729&radius=10km
+* `/api/collections/350.json?lat=40.7142691&lng=-74.0059729&radius=10000`
+* `/api/collections/350.json?lat=40.7142691&lng=-74.0059729&radius=10km`
+* `/api/collections/350.json?lat=40.7142691&lng=-74.0059729&radius=6.21mi`
 
-Or even:
+`km` and `mi` are the only units supported.
 
-- /api/collections/350.json?lat=40.7142691&lng=-74.0059729&radius=6.21mi
-
-"km" and "mi" are the only units supported.
 
 ### Location Missing
 
 For filtering sites with no location use:
 
-- ?location\_missing=true
+* `?location_missing=true`
 
-Filtering by yes/no property
-----------------------------
 
-You can use "yes", "true" or "1" to mean "yes", and any other values will mean "no".
+## Filtering by yes/no property
 
-For example:
-
-- `?available=yes`: filters by the property 'available' having the value 'yes'
-
-- `?available=true`: filters by the property 'available' having the value 'yes'
-
-- `?available=1`: filters by the property 'available' having the value 'yes'
-
-- `?available=no`: filters by the property 'available' having the value 'no'
-
-Filtering by numeric property
------------------------------
-
-You can query by any numeric field with the = operator and also use other operators like \<, \<=, =\>, \>.
+You can use `yes`, `true` or `1` to mean "yes", and any other values to mean "no".
 
 For example:
 
-- `?beds=10`: filters by the property 'beds' equal to 10
+* `?available=yes` filters by the property `available` having the value "yes"
+* `?available=true` filters by the property `available` having the value "yes"
+* `?available=1` filters by the property `available` having the value "yes"
+* `?available=no` filters by the property `available` having the value "no"
 
-- `?beds=>10`: filters by the property 'beds' greater than 10
 
-- `?beds=>=10`: filters by the property 'beds' greater or equal to 10
+## Filtering by numeric property
 
-- `?beds=<10`: filters by the property 'beds' less than 10
-
-- `?beds=<=10`: filters by the property 'beds' less than or equal to 10
-
-*Note: the operators always need to come after "beds=" which means an extra equal sign before the actual comparison operator. This may look confusing at a first glance.*
-
-Filtering by text property
---------------------------
-
-You can query by any Text, User and Email Fields using the "start with" operator.
+You can query by any numeric field with the `=` operator and also use other operators like `<`, `<=`, `>=`, `>`.
 
 For example:
 
-- `?mgr=~=Mr. Pa`: filters by property 'mgr' starting with "Mr. Pa".
+* `?beds=10` filters by the property `beds` equal to 10
+* `?beds==10` filters by the property `beds` equal to 10
+* `?beds=>10` filters by the property `beds` greater than 10
+* `?beds=>=10` filters by the property `beds` greater or equal to 10
+* `?beds=<10` filters by the property `beds` less than 10
+* `?beds=<=10` filters by the property `beds` less than or equal to 10
 
-If your collection have 3 sites:
+> Note: the operators always need to come after `beds=` which means an extra equal sign before the actual comparison operator. This may look confusing at a first glance.
 
-Site 1 with mgr=Mr. Paul
 
-Site 2 with mgr=Mr. Patrick
+## Filtering by text property
 
-Site 3 with mgr=Mr. Peter
+You can query by any _Text_, _User_ and _Email_ fields using the "starts with" operator.
 
-Your query will filter sites 1 and 2.
+For example:
 
-Filtering by date range
------------------------
+* `?mgr=~=Mr. Pa` filters by property `mgr` starting with "Mr. Pa".
 
-For Date Fields you can query by date range:
+If your collection has 3 sites:
 
-- ?creation==10/01/2012,10/31/2012
+* Site 1 with `mgr` "Mr. Paul"
+* Site 2 with `mgr` "Mr. Patrick"
+* Site 3 with `mgr` "Mr. Peter"
 
-This will filter sites where creation is between 10/01/2012 and 10/31/2012, included.
+then your query will return sites 1 and 2.
 
-For queries for a specific date you can use the same date for start and end range:
 
-- `?creation==10/01/2012,10/01/2012` : filters sites with creation = 10/01/2012
+## Filtering by date range
 
-*Note that date format is mm/dd/yyyy*
+For _Date_ fields you can query by date range. For example, given a `last_visit` field:
 
-Filtering by Hierarchy field
-----------------------------
+* `?last_visit==10/01/2012,10/31/2012`
 
-You can query hierarchy fields using hierarchy ID, since the hierarchy name might be duplicated in several nodes.
+will filter sites where `last_visit` is between 10/01/2012 and 10/31/2012 inclusive.
 
-- ?admin\_unit[under]=sud
+To query for a specific date use the same date for start and end in the range:
 
-This will bring the sites which has the admin\_unit field set to a value of 'sud' (or a descendant of 'sud') in the hierarchy.
+* `?last_visit==10/01/2012,10/01/2012`
 
-If you want to filter sites whose admin\_unit field has a value that **exactly matches** something, you have to do it like this:
+will filter sites with `last_visit` on 10/01/2012.
 
-- ?admin\_unit[]=sud
+> Note: date format for _Date_ fields is **mm/dd/yyyy**
 
-You can 'or' those by accumulating them like this:
 
-- ?admin\_unit[]=sud&admin\_unit[]=east
+## Filtering by Hierarchy field
 
-Filtering by option fields
---------------------------
+To query by hierarchy fields, use the hierarchy ID, since the name might be duplicated in several nodes.
 
-For fields with kind Select One or Select Many, you can query using the option's code:
+* `?admin_unit[under]=sud`
 
-- ?color=red
+This will return the sites which has the `admin_unit` field set to a value of `sud` (or a descendant of `sud`) in the hierarchy.
 
-You can also filter using the option's label:
+If you want to filter sites whose `admin_unit` field has a value that **exactly matches** something, you have to do it like this:
 
-- ?color=Red
+* `?admin_unit[]=sud`
 
-Filtering by site reference
----------------------------
+You can filter by multiple hierarchy values by accumulating them like this:
 
-For query Site Fields you need to use the referred site internal id.
+* `?admin_unit[]=sud&admin_unit[]=east`
 
-- ?health\_training\_reference=1234
 
-*Note: The ID field is the internal system ID of the item, not some field you created and treat as an ID field.*
+## Filtering by option fields
 
-Filtering by updated time
--------------------------
+For fields with kind _Select One_ or _Select Many_, you query using the option's code:
 
-You can filter by the time the item was updated this way:
+* `?color=red`
 
-- /api/collections/350.json?updated\_since=2012-03-26
+
+## Filtering by site reference
+
+For querying _Site_ fields you need to use the referred site internal id.
+
+* `?health_training_reference=1234`
+
+> Note: The ID field is the internal system ID of the item, not some field you created and treat as an ID field.
+
+
+## Filtering by updated time
+
+You can filter by the last time the site was updated using the `updated_since` parameter:
+
+* `/api/collections/350.json?updated_since=2012-03-26`
 
 Date format is expressed in ISO-8601 so it supports time and timezone options as well:
 
-With time: `/api/collections/350.json?updated\_since=2012-03-28T07:57:56`
+* With time: `/api/collections/350.json?updated_since=2012-03-28T07:57:56`
+* With time zone: `/api/collections/350.json?updated_since=2012-03-28T06:57:56+01:00`
 
-With time zone: `/api/collections/350.json?updated\_since=2012-03-28T06:57:56+01:00`
 
-Filtering by deleted time
--------------------------
+## Filtering by deleted time
 
-You can filter by the time the item was deleted this way:
+You can filter by the time the site was deleted using the `deleted_since` parameter:
 
-- /api/collections/350.json?deleted\_since=2012-03-26
+* `/api/collections/350.json?deleted_since=2012-03-26`
 
-This will return sites that were deleted after that date. This is the only way to query deleted sites, all other queries return non-deleted sites.
+This will return sites that were deleted after March 26th 2012. **This is the only way to query deleted sites, all other queries return non-deleted sites.**
 
-Date format is expressed in ISO-8601 so it supports time and timezone options as well:
+As with `updated_since` above, the since date is expressed in ISO-8601 so it supports time and timezone options as well:
 
-With time: `/api/collections/350.json?deleted\_since=2012-03-28T07:57:56`
+* With time: `/api/collections/350.json?deleted_since=2012-03-28T07:57:56`
+* With time zone: `/api/collections/350.json?deleted_since=2012-03-28T06:57:56+01:00`
 
-With time zone: `/api/collections/350.json?deleted\_since=2012-03-28T06:57:56+01:00`
 
-Full-text search
-----------------
+## Full-text search
 
 Full-text search includes all values, and codes and values of lookup fields.
 
-- /api/collections/350.json?search=Sunshine
+* `/api/collections/350.json?search=Sunshine`
 
-Filtering by reserved fields
-----------------------------
 
-To filter by reserved fields (suppose you have fields named "page", "group" or "updated\_since"), you have to prefix with an "@". For example, to filter by a field coded "updated\_since" you would do:
+## Filtering by reserved fields
 
-- /api/collections/350.json?@updated\_since=2012-03-26
+To filter by reserved fields (suppose you have fields named "page", "group" or "updated\_since"), you have to prefix the field name with an `@`. For example, to filter by a field coded `updated_since` you would do:
 
-Combining filters
------------------
+* `/api/collections/350.json?@updated_since=2012-03-26`
 
-To apply filters in multiple fields you should put them one after another, separated by &:
 
-- ?color=red&admin\_unit[]=Sud&updated\_since=2012-03-26
+## Combining filters
 
-Counting Sites
---------------
+To apply filters in multiple fields you should put them one after another, separated by `&`:
 
-You can count sites by calling:
+* `?color=red&admin_unit[]=Sud&updated_since=2012-03-26`
 
-- /api/collections/350/count.json
+
+# Counting Sites
+
+You can count sites by querying:
+
+* `/api/collections/350/count.json`
