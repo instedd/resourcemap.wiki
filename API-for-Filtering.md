@@ -185,6 +185,18 @@ Date format is expressed in ISO-8601 so it supports time and timezone options as
 * With time zone: `/api/collections/350.json?updated_since=2012-03-28T06:57:56+01:00`
 
 
+## Filtering by creation time
+
+You can filter by the time the site was created using the `created_since` parameter:
+
+* `/api/collections/350.json?created_since=2012-03-26`
+
+Date format is expressed in ISO-8601 so it supports time and timezone options as well:
+
+* With time: `/api/collections/350.json?created_since=2012-03-28T07:57:56`
+* With time zone: `/api/collections/350.json?created_since=2012-03-28T06:57:56+01:00`
+
+
 ## Filtering by deleted time
 
 You can filter by the time the site was deleted using the `deleted_since` parameter:
