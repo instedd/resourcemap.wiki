@@ -1,7 +1,7 @@
 History
 -------
 
-Resource Map is a tool that is part of the open-source InSTEDD platform that evolved starting in late 2009 in the InSTEDD iLab in Southeast Asia. Original projects where it was applied (and that helped inform its design) focused on helping organizations manage geographically-augmented data about facilities, resources, and activities. Since //data that isn't used gets stale, and data that is stale is never used//, the design goals prominently ask 'how can we make this data useful for everyday work' for administrators, field workers, or web service architectures, depending on the scenario. A big driver of ongoing use is access to the data whenever and wherever it's needed, and lowering the effort to update it, so mobile access, visualization options and notifications are additive but important features.
+Resource Map is a tool that is part of the open-source InSTEDD platform that evolved starting in late 2009 in the InSTEDD iLab in Southeast Asia. Original projects where it was applied (and that helped inform its design) focused on helping organizations manage geographically-augmented data about facilities, resources, and activities. Since **data that isn't used gets stale, and data that is stale is never used**, the design goals prominently ask 'how can we make this data useful for everyday work' for administrators, field workers, or web service architectures, depending on the scenario. A big driver of ongoing use is access to the data whenever and wherever it's needed, and lowering the effort to update it, so mobile access, visualization options and notifications are additive but important features.
 
 ### Scenarios
 
@@ -16,16 +16,16 @@ Example use scenarios include
 
 While not strictly personas, we have run into the following user archetypes. One individual may interact with the system in one or more ways:
 
--   //Collection owners// who are accountable for data structure, permission management, and bulk updates.
--   //Users// who can browse and edit information.
--   //Field users// who can query and update information via their mobiles.
--   //Advanced users// who use this tool as part of a complex toolkit.
--   //Developers & technical// staff who use the API to query and update information.
+-   **Collection owners** who are accountable for data structure, permission management, and bulk updates.
+-   **Users** who can browse and edit information.
+-   **Field users** who can query and update information via their mobiles.
+-   **Advanced users** who use this tool as part of a complex toolkit.
+-   **Developers & technical** staff who use the API to query and update information.
 
 User Stories
 ------------
 
-We choose to use //user stories// as the format to capture the requirements in a simple and straightforward way. Use cases tend to embed design and workflow decisions and thus are part of 'solution space', not purely 'problem space'. Use cases are more applicable to understand a specific implementation or design idea but as a description format it may cloud the needs of the users. [Read more about user stories](http://en.wikipedia.org/wiki/User_story "wikilink")
+We choose to use **user stories** as the format to capture the requirements in a simple and straightforward way. Use cases tend to embed design and workflow decisions and thus are part of 'solution space', not purely 'problem space'. Use cases are more applicable to understand a specific implementation or design idea but as a description format it may cloud the needs of the users. [Read more about user stories](http://en.wikipedia.org/wiki/User_story)
 
 We are thinking about how to add traceability metadata to these stories (i.e., make notes to see where these stories have been validated "in the real world" and how strong the validation is), ideas are welcome.
 
@@ -52,7 +52,7 @@ Also, the order of the following is not important; different audiences would reo
     -   Including field values and codes, so I can look for the data I need
     -   By fields that are empty, so I can curate and complete the data as needed
     -   By items that have no location assigned, so I can edit them when I have the information
-    -   By updated or Not-updated in a time window, so I can see which sites have //not// sent updates in a certain timeframe
+    -   By updated or Not-updated in a time window, so I can see which sites have **not** sent updates in a certain timeframe
     -   By other values like item alerts
 
 <!-- -->
